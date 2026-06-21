@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vansh Vohra — AI / Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="file.css">
+<script>
+  // Apply saved theme/font before first paint to avoid a flash of default styles.
+  (function(){
+    try{
+      var t = localStorage.getItem('vv-theme') || 'light';
+      var f = localStorage.getItem('vv-font') || 'terminal';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-font', f);
+    }catch(e){}
+  })();
+</script>
+</head>
+<body>
+
+<div class="theme-bar mono" role="group" aria-label="Theme controls">
+  <span class="theme-bar-label">theme.json</span>
+  <button id="themeToggle" type="button">mode: light</button>
+  <button id="fontToggle" type="button">font: terminal</button>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow mono">// vansh_vohra.dev</p>
+      <h1>Vansh Vohra</h1>
+      <p class="tagline">AI / Backend engineer who builds RAG pipelines, LLM agents, and APIs that hold up outside a demo.</p>
+      <div class="contact-row" id="contactRow"></div>
+    </div>
+
+    <div class="viz-card">
+      <label class="viz-label mono" for="searchInput"><span class="fn">semantic_search</span>(stack)</label>
+      <input id="searchInput" type="text" placeholder='try "RAG", "FastAPI", "payments"…' autocomplete="off" />
+      <div class="viz-wrap" id="vizWrap">
+        <div class="query-node"><span>you</span></div>
+      </div>
+      <div class="viz-legend">
+        <span><i class="dot cat-lang"></i>languages</span>
+        <span><i class="dot cat-fw"></i>frameworks</span>
+        <span><i class="dot cat-db"></i>data</span>
+        <span><i class="dot cat-tool"></i>tools</span>
+        <span><i class="dot cat-ai"></i>ai / genai</span>
+      </div>
+      <p class="mono" id="vizHint" style="font-size:.7rem; color:var(--ink-soft); margin:10px 0 0;">26 skills indexed · type to retrieve nearest matches, or scan the work below</p>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <h2 class="section-tag">// experience</h2>
+
+    <article class="card accent-blue" data-keywords="api testing,backend testing,qa,hotel,travel,uapi,mse,manual testing,automated testing,ci,logs,sdet,python,sql">
+      <div class="card-head">
+        <h3 class="card-title">Software Development Engineer in Test (SDET) Intern</h3>
+        <span class="card-date mono">Jan 2026 – Mar 2026</span>
+      </div>
+      <p class="card-org">TBO.com</p>
+      <ul>
+        <li>Tested APIs and backend services for hotel and travel products inside a large-scale production system.</li>
+        <li>Validated request–response workflows across the UAPI and MSE layers.</li>
+        <li>Ran manual and automated tests covering data accuracy, business logic, and service reliability.</li>
+        <li>Debugged failing tests and worked with developers to trace root causes.</li>
+        <li>Picked up CI-friendly test execution and log analysis along the way.</li>
+      </ul>
+    </article>
+
+    <article class="card accent-amber" data-keywords="backend,otp,smtp,credit system,phonepe,payment gateway,google oauth2,authentication,django">
+      <div class="card-head">
+        <h3 class="card-title">Backend Developer Intern</h3>
+        <span class="card-date mono">Aug 2024 – Jan 2025</span>
+      </div>
+      <p class="card-org">Qubitnets Technologies</p>
+      <ul>
+        <li>Built backend systems for a customizable room-decoration service driven by user preferences.</li>
+        <li>Added OTP-based verification over SMTP email.</li>
+        <li>Designed a credit-based model to gate access to premium features.</li>
+        <li>Integrated the PhonePe payment gateway for online transactions.</li>
+        <li>Wired up Google OAuth2 for login and signup.</li>
+        <li>Contributed to a scalable backend for a large production web app.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="block" id="projects">
+    <h2 class="section-tag">// projects</h2>
+
+    <article class="card accent-violet" data-keywords="fastapi,langchain,groq,faiss,huggingface embeddings,rag,semantic search,vector databases,code review,documentation">
+      <div class="card-head">
+        <h3 class="card-title">CodeLensAI — AI Codebase Assistant</h3>
+      </div>
+      <p class="card-org">FastAPI · LangChain · Groq LLM · FAISS · HuggingFace Embeddings · RAG</p>
+      <ul>
+        <li>An AI assistant that understands an entire codebase, not just a single file.</li>
+        <li>RAG retrieval over the repo using FAISS vector search and embeddings.</li>
+        <li>Generates architecture analysis, docs, code review notes, and file explanations.</li>
+        <li>Answers natural-language questions about the codebase directly.</li>
+      </ul>
+      <a class="demo-link mono" href="https://ai-codebase-assistant-silk.vercel.app" target="_blank" rel="noopener">live demo ↗</a>
+    </article>
+
+    <article class="card accent-blue" data-keywords="fastapi,whisper,llms,authentication,speech to text,interview,evaluation">
+      <div class="card-head">
+        <h3 class="card-title">AI Voice Interviewer</h3>
+      </div>
+      <p class="card-org">FastAPI · Whisper · LLMs · Authentication</p>
+      <ul>
+        <li>A voice-based mock interviewer that asks, listens, and scores.</li>
+        <li>Whisper handles speech-to-text transcription of spoken answers.</li>
+        <li>Questions adapt to the candidate; an LLM drives the evaluation.</li>
+        <li>Keeps interview history and performance reports per session.</li>
+      </ul>
+      <a class="demo-link mono" href="https://ai-voice-interviewer-two.vercel.app" target="_blank" rel="noopener">live demo ↗</a>
+    </article>
+
+    <article class="card accent-green" data-keywords="django,django rest framework,javascript,gemini api,sqlite,vercel,render,llms">
+      <div class="card-head">
+        <h3 class="card-title">AI Event Concierge Platform</h3>
+      </div>
+      <p class="card-org">Django · DRF · JavaScript · Gemini API · SQLite · Vercel · Render</p>
+      <ul>
+        <li>Turns a plain-language event description into structured venue recommendations.</li>
+        <li>Google Gemini API generates venue name, location, cost, and reasoning.</li>
+        <li>REST APIs handle event generation and persist past searches per user.</li>
+      </ul>
+      <a class="demo-link mono" href="https://ai-event-concierge-frontend.vercel.app" target="_blank" rel="noopener">live demo ↗</a>
+    </article>
+  </section>
+
+  <section class="block" id="skills">
+    <h2 class="section-tag">// skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>languages</h3>
+        <div class="tagrow cat-lang"><span class="t">Python</span><span class="t">SQL</span><span class="t">HTML</span><span class="t">CSS</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>frameworks</h3>
+        <div class="tagrow cat-fw"><span class="t">Django</span><span class="t">DRF</span><span class="t">FastAPI</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>databases</h3>
+        <div class="tagrow cat-db"><span class="t">SQL</span><span class="t">SQLite</span><span class="t">PostgreSQL</span><span class="t">FAISS</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>tools &amp; platforms</h3>
+        <div class="tagrow cat-tool"><span class="t">Git</span><span class="t">GitHub</span><span class="t">Postman</span><span class="t">Vercel</span><span class="t">Render</span><span class="t">Railway</span><span class="t">VS Code</span></div>
+      </div>
+      <div class="skill-group" style="grid-column:1/-1;">
+        <h3>ai / genai</h3>
+        <div class="tagrow cat-ai"><span class="t">LLMs</span><span class="t">RAG</span><span class="t">LangChain</span><span class="t">AI Agents</span><span class="t">Prompt Engineering</span><span class="t">Semantic Search</span><span class="t">Vector Databases</span><span class="t">Whisper</span><span class="t">HuggingFace Embeddings</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <h2 class="section-tag">// education</h2>
+    <div class="edu-grid">
+      <div class="card">
+        <h3 class="card-title">B.Tech, Artificial Intelligence &amp; Data Science</h3>
+        <p class="card-org">Maharshi Dayanand University</p>
+        <p class="card-date mono">Sept 2022 – Present</p>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Senior Secondary School (CBSE)</h3>
+        <p class="card-org">Oxford Senior Secondary School</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>indexed with FAISS · ranked with cosine similarity · built by Vansh</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  // ---------- theme / font toggles ----------
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  var fontBtn = document.getElementById('fontToggle');
+
+  function syncToggleLabels(){
+    themeBtn.textContent = 'mode: ' + root.getAttribute('data-theme');
+    fontBtn.textContent = 'font: ' + root.getAttribute('data-font');
+    themeBtn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark');
+    fontBtn.setAttribute('aria-pressed', root.getAttribute('data-font') === 'editorial');
+  }
+  syncToggleLabels();
+
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('vv-theme', next); }catch(e){}
+    syncToggleLabels();
+  });
+
+  fontBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-font') === 'terminal' ? 'editorial' : 'terminal';
+    root.setAttribute('data-font', next);
+    try{ localStorage.setItem('vv-font', next); }catch(e){}
+    syncToggleLabels();
+  });
+
+  // ---------- contact row ----------
+  var contacts = [
+    {label:'88106 77469', href:'tel:8810677469'},
+    {label:'vansh200406@gmail.com', href:'mailto:vansh200406@gmail.com'},
+    {label:'linkedin.com/in/vansh-vohra', href:'https://www.linkedin.com/in/vansh-vohra-501445294/'},
+    {label:'github.com/vanshgif', href:'https://github.com/vanshgif'}
+  ];
+  var contactRow = document.getElementById('contactRow');
+  contacts.forEach(function(c){
+    var a = document.createElement('a');
+    a.href = c.href;
+    a.textContent = c.label;
+    if(c.href.indexOf('http') === 0){ a.target = '_blank'; a.rel = 'noopener'; }
+    contactRow.appendChild(a);
+  });
+
+  // ---------- skills data ----------
+  var skills = [
+    {name:'Python', cat:'lang'}, {name:'SQL', cat:'lang'}, {name:'HTML', cat:'lang'}, {name:'CSS', cat:'lang'},
+    {name:'Django', cat:'fw'}, {name:'DRF', cat:'fw'}, {name:'FastAPI', cat:'fw'},
+    {name:'SQLite', cat:'db'}, {name:'PostgreSQL', cat:'db'}, {name:'FAISS', cat:'db'},
+    {name:'Git', cat:'tool'}, {name:'GitHub', cat:'tool'}, {name:'Postman', cat:'tool'}, {name:'Vercel', cat:'tool'}, {name:'Render', cat:'tool'}, {name:'Railway', cat:'tool'}, {name:'VS Code', cat:'tool'},
+    {name:'LLMs', cat:'ai'}, {name:'RAG', cat:'ai'}, {name:'LangChain', cat:'ai'}, {name:'AI Agents', cat:'ai'},
+    {name:'Prompt Engineering', cat:'ai'}, {name:'Semantic Search', cat:'ai'}, {name:'Vector Databases', cat:'ai'},
+    {name:'Whisper', cat:'ai'}, {name:'HF Embeddings', cat:'ai'}
+  ];
+
+  var wrap = document.getElementById('vizWrap');
+  var hint = document.getElementById('vizHint');
+  var input = document.getElementById('searchInput');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var n = skills.length;
+  var chipEls = [];
+  var lineEls = [];
+  var useFallback = false;
+
+  function buildFallback(){
+    useFallback = true;
+    wrap.classList.add('fallback');
+    skills.forEach(function(s){
+      var chip = document.createElement('div');
+      chip.className = 'chip cat-' + s.cat;
+      chip.textContent = s.name;
+      chip.dataset.name = s.name.toLowerCase();
+      wrap.appendChild(chip);
+      chipEls.push(chip);
+    });
+  }
+
+  function layout(){
+    var w = wrap.clientWidth, h = wrap.clientHeight;
+    if (w < 40 || h < 40){ return; } // not visible / measurable yet -> fall back
+    var cx = w * 0.5, cy = h * 0.54;
+    var rMax = Math.min(w, h) * 0.46;
+
+    skills.forEach(function(s, i){
+      var angle = i * 137.508 * Math.PI / 180;
+      var radius = rMax * Math.sqrt((i + 1) / n);
+      var x = cx + radius * Math.cos(angle);
+      var y = cy + radius * Math.sin(angle);
+
+      var chip = chipEls[i];
+      if (!chip){
+        chip = document.createElement('div');
+        chip.className = 'chip cat-' + s.cat;
+        chip.textContent = s.name;
+        chip.dataset.name = s.name.toLowerCase();
+        wrap.appendChild(chip);
+        chipEls[i] = chip;
+      }
+      chip.dataset.bx = x; chip.dataset.by = y;
+      chip.dataset.angle = angle; chip.dataset.radius = radius;
+      chip.style.left = x + 'px';
+      chip.style.top = y + 'px';
+
+      var line = lineEls[i];
+      if (!line){
+        line = document.createElement('div');
+        line.className = 'viz-line';
+        wrap.insertBefore(line, wrap.firstChild);
+        lineEls[i] = line;
+      }
+      var dist = Math.sqrt(Math.pow(x - cx, 2) + Math.pow(y - cy, 2));
+      var deg = Math.atan2(y - cy, x - cx) * 180 / Math.PI;
+      line.style.left = cx + 'px';
+      line.style.top = cy + 'px';
+      line.style.width = dist + 'px';
+      line.style.transform = 'rotate(' + deg + 'deg)';
+      line.dataset.cx = cx; line.dataset.cy = cy; line.dataset.deg = deg; line.dataset.dist = dist;
+    });
+  }
+
+  function updateMatches(){
+    var q = input.value.trim().toLowerCase();
+    var cards = document.querySelectorAll('.card[data-keywords]');
+
+    chipEls.forEach(function(chip, i){
+      var matched = q !== '' && chip.dataset.name.indexOf(q) !== -1;
+      chip.classList.toggle('match', matched);
+      chip.classList.toggle('dim', q !== '' && !matched);
+
+      if (!useFallback){
+        var line = lineEls[i];
+        if (matched){
+          line.style.opacity = '0.7';
+          var cx = parseFloat(line.dataset.cx), cy = parseFloat(line.dataset.cy);
+          var pulledDist = parseFloat(line.dataset.dist) * 0.8;
+          line.style.width = pulledDist + 'px';
+          var angle = parseFloat(chip.dataset.angle);
+          var px = cx + pulledDist * Math.cos(angle);
+          var py = cy + pulledDist * Math.sin(angle);
+          chip.style.left = px + 'px';
+          chip.style.top = py + 'px';
+        } else {
+          line.style.opacity = q !== '' ? '0' : '0';
+          chip.style.left = chip.dataset.bx + 'px';
+          chip.style.top = chip.dataset.by + 'px';
+          line.style.width = line.dataset.dist + 'px';
+        }
+      }
+    });
+
+    cards.forEach(function(card){
+      if (q === ''){
+        card.classList.remove('match', 'dim');
+        return;
+      }
+      var kw = card.dataset.keywords || '';
+      var title = card.querySelector('.card-title');
+      var titleText = title ? title.textContent.toLowerCase() : '';
+      var isMatch = kw.toLowerCase().indexOf(q) !== -1 || titleText.indexOf(q) !== -1;
+      card.classList.toggle('match', isMatch);
+      card.classList.toggle('dim', !isMatch);
+    });
+
+    hint.textContent = q === ''
+      ? n + ' skills indexed · type to retrieve nearest matches, or scan the work below'
+      : 'showing matches for "' + q + '" across skills, experience and projects';
+  }
+
+  // measure after layout settles
+  function init(){
+    var w = wrap.clientWidth, h = wrap.clientHeight;
+    if (w < 40 || h < 40){
+      buildFallback();
+      return;
+    }
+    layout();
+    window.addEventListener('resize', debounce(layout, 150));
+  }
+
+  function debounce(fn, ms){
+    var t;
+    return function(){
+      clearTimeout(t);
+      t = setTimeout(fn, ms);
+    };
+  }
+
+  input.addEventListener('input', updateMatches);
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive'){
+    setTimeout(init, 0);
+  } else {
+    window.addEventListener('DOMContentLoaded', init);
+  }
+})();
+</script>
+
+</body>
+</html>
